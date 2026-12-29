@@ -115,7 +115,7 @@ export default function BookingSection({
     setApiError('');
 
     try {
-      const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+      const apiBaseUrl = import.meta.env.VITE_API_URL || '';
       const response = await fetch(`${apiBaseUrl}/api/bookings/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -236,7 +236,7 @@ export default function BookingSection({
                     <div>
                       <h3 className="h4 text-deep mb-0">Appointment Request Ready</h3>
                       <p className="text-muted-lumina mb-0" style={{ fontSize: '0.86rem' }}>
-                        Phase 1 UI preview — database saving will be connected in Phase 2 &amp; 3.
+                        Your request is saved. Tap below to send it on WhatsApp.
                       </p>
                     </div>
                   </div>
