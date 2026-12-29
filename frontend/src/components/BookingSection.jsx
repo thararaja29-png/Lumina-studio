@@ -27,6 +27,8 @@ export default function BookingSection({
   const [pickerTab, setPickerTab] = useState('men');
   const [errors, setErrors] = useState({});
   const [submittedBooking, setSubmittedBooking] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [apiError, setApiError] = useState('');
 
   const todayIso = useMemo(() => getTodayIso(), []);
 
@@ -90,7 +92,7 @@ export default function BookingSection({
     return nextErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -109,14 +111,39 @@ export default function BookingSection({
       notes: form.notes.trim(),
     };
 
-    const whatsappUrl = buildWhatsAppBookingUrl(bookingPayload);
-    setSubmittedBooking({ ...bookingPayload, whatsappUrl });
+    setIsSubmitting(true);
+    setApiError('');
+
+    try {
+      const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+      const response = await fetch(`${apiBaseUrl}/api/bookings/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bookingPayload),
+      });
+
+      if (!response.ok) {
+        const responseData = await response.json().catch(() => null);
+        const firstError = responseData
+          ? Object.values(responseData).flat().find((message) => typeof message === 'string')
+          : null;
+        throw new Error(firstError || 'Unable to save your booking. Please try again.');
+      }
+
+      const whatsappUrl = buildWhatsAppBookingUrl(bookingPayload);
+      setSubmittedBooking({ ...bookingPayload, whatsappUrl });
+    } catch (error) {
+      setApiError(error.message || 'Unable to connect to the booking server.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleBookAnother = () => {
     setSubmittedBooking(null);
     setForm(INITIAL_FORM);
     setErrors({});
+    setApiError('');
     onClearServices();
   };
 
@@ -487,11 +514,17 @@ export default function BookingSection({
                       type="submit"
                       className="btn btn-lumina-primary d-inline-flex align-items-center gap-2 px-4"
                       id="booking-submit-btn"
+                      disabled={isSubmitting}
                     >
-                      <i className="bi bi-whatsapp"></i>
-                      <span>Book &amp; Send on WhatsApp</span>
+                      <i className={isSubmitting ? 'bi bi-hourglass-split' : 'bi bi-whatsapp'}></i>
+                      <span>{isSubmitting ? 'Saving Booking...' : 'Book & Send on WhatsApp'}</span>
                     </button>
                   </div>
+                  {apiError && (
+                    <div className="alert alert-danger mt-3 mb-0" role="alert">
+                      {apiError}
+                    </div>
+                  )}
                 </form>
               )}
             </div>
