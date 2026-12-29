@@ -235,20 +235,18 @@ h4,
   padding: 10px 0;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, var(--lumina-deep), var(--lumina-violet));
-  color: var(--lumina-gold);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  border: 1.5px solid var(--lumina-gold);
+.brand-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 8px;
   flex-shrink: 0;
+}
+
+.brand-copy {
+  display: block;
+  margin-left: 10px;
 }
 
 .brand-name {
@@ -267,6 +265,15 @@ h4,
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--lumina-muted);
+}
+
+.footer-brand-logo {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .lumina-navbar .nav-link {

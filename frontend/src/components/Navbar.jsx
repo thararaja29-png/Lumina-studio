@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BUSINESS } from '../data/business';
+import luminaLogo from '../assets/images/Lumina Beauty Studio Logo.png';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -35,14 +36,16 @@ export default function Navbar({ selectedCount }) {
       >
         <div className="container">
           <a
-            className="navbar-brand d-flex align-items-center gap-2 text-decoration-none"
+            className="navbar-brand d-flex align-items-center text-decoration-none"
             href="#home"
             id="nav-brand-logo"
           >
-            <span className="brand-mark" aria-hidden="true">
-              L
-            </span>
-            <span>
+            <img
+              className="brand-logo"
+              src={luminaLogo}
+              alt={`${BUSINESS.name} logo`}
+            />
+            <span className="brand-copy">
               <span className="brand-name d-block">{BUSINESS.name}</span>
               <span className="brand-subtitle">{BUSINESS.tagline}</span>
             </span>

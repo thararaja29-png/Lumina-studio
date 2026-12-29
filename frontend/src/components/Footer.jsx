@@ -1,5 +1,6 @@
 import { BUSINESS } from '../data/business';
 import { buildGeneralWhatsAppUrl } from '../utils/whatsapp';
+import luminaLogo from '../assets/images/Lumina Beauty Studio Logo.png';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -11,9 +12,11 @@ export default function Footer() {
         <div className="row g-4 pb-4">
           <div className="col-lg-4">
             <div className="d-flex align-items-center gap-2 mb-3">
-              <span className="brand-mark" aria-hidden="true">
-                L
-              </span>
+              <img
+                className="footer-brand-logo"
+                src={luminaLogo}
+                alt={`${BUSINESS.name} logo`}
+              />
               <div>
                 <div className="font-display fw-bold fs-4 text-white lh-1">
                   {BUSINESS.name}
