@@ -1,7 +1,11 @@
 {
   "services": {
     "frontend": { "root": "frontend/" },
-    "backend": { "root": "backend/" }
+    "backend": {
+      "root": "backend/",
+      "framework": "django",
+      "entrypoint": "lumina_backend.wsgi:application"
+    }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
